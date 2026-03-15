@@ -13,9 +13,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data.setdefault(DOMAIN, {})
 
     # Register the static path for the panel files
-    static_path = os.path.join(os.path.dirname(__file__), "www")
+    static_path = os.path.join(os.path.dirname(__file__), "www", "ezbt-panel.js")
     await hass.http.async_register_static_paths(
-        [StaticPathConfig("/ezbt_static", static_path, False)]
+        [StaticPathConfig("/ezbt_static/ezbt-panel.js", static_path, False)]
     )
 
     # Register/Remove the custom panel based on options

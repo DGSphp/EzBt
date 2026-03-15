@@ -30,9 +30,17 @@ class BluetoothCoordinator(DataUpdateCoordinator):
         device = service_info.device
         adv_data = service_info.advertisement
         
-        # Store all discovered devices (removing the filter to ensure we see everything)
+        name = getattr(service_info, 'name', None) or getattr(device, 'name', None) or getattr(adv_data, 'local_name', None) or f"Device {device.address}"
+
+        name_lower = str(name).lower()
+
+        keywords = ['speaker', 'hid', 'mouse', 'keyboard', 'headset', 'radio', 'audio', 'headphones', 'phone', 'input', 'computer']
+
+        if not any(k in name_lower for k in keywords):
+            return
+
         self.discovered_devices[device.address] = {
-            "name": device.name or adv_data.local_name or "Unknown",
+            "name": name,
             "address": device.address,
             "rssi": service_info.rssi,
             "connected": False, # Initial state
