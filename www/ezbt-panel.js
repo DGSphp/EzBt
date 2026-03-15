@@ -114,7 +114,7 @@ class EzBtPanel extends LitElement {
             (device) => html`
             <div class="device-card">
               <div class="device-info">
-                <div class="device-name">${device.name}</div>
+                <div class="device-name">${device.name || 'Unnamed Device'}</div>
                 <div class="device-address">${device.address}</div>
               </div>
               <div class="device-actions">

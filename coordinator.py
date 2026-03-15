@@ -30,17 +30,25 @@ class BluetoothCoordinator(DataUpdateCoordinator):
         device = service_info.device
         adv_data = service_info.advertisement
         
+        # Friendly name: service_info.name is usually best in HA
+        friendly_name = (
+            service_info.name
+            or device.name
+            or adv_data.local_name
+            or f"Device {device.address}"
+        )
+
         # Filter for Speaker/HID (Simplified)
-        # In a real scenario, we'd check adv_data.service_uuids or manufacturer_data
         is_relevant = False
-        name = (device.name or adv_data.local_name or "").lower()
+        search_name = friendly_name.lower()
         relevant_keywords = ["speaker", "hid", "mouse", "keyboard", "headset", "radio", "audio", "headphones", "phone", "input", "computer"]
-        if any(keyword in name for keyword in relevant_keywords):
+        if any(keyword in search_name for keyword in relevant_keywords):
             is_relevant = True
             
         if is_relevant:
+            _LOGGER.debug("Discovered relevant device: %s (%s)", friendly_name, device.address)
             self.discovered_devices[device.address] = {
-                "name": device.name or adv_data.local_name or "Unknown",
+                "name": friendly_name,
                 "address": device.address,
                 "rssi": service_info.rssi,
                 "connected": False, # Initial state

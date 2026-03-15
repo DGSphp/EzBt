@@ -7,6 +7,7 @@ def test_device_filtering():
 
     # Mock service info for a relevant device
     relevant_service_info = MagicMock()
+    relevant_service_info.name = "Sony XM4 Speaker"
     relevant_service_info.device.name = "Sony XM4 Speaker"
     relevant_service_info.device.address = "00:1A:7D:F0:11:22"
     relevant_service_info.advertisement.local_name = "Sony XM4 Speaker"
@@ -26,6 +27,7 @@ def test_device_filtering():
 
     # Mock service info for a HID device
     hid_service_info = MagicMock()
+    hid_service_info.name = "Magic Mouse"
     hid_service_info.device.name = "Magic Mouse"
     hid_service_info.device.address = "AA:BB:CC:DD:EE:FF"
     hid_service_info.advertisement.local_name = "Magic Mouse"
@@ -36,6 +38,7 @@ def test_device_filtering():
 
     # Mock service info for the specific Bluetooth Radio device
     radio_service_info = MagicMock()
+    radio_service_info.name = "Bluetooth Radio (0bda:a729)"
     radio_service_info.device.name = "Bluetooth Radio (0bda:a729)"
     radio_service_info.device.address = "00:E0:12:34:56:8D"
     radio_service_info.advertisement.local_name = "Bluetooth Radio"
@@ -46,6 +49,7 @@ def test_device_filtering():
 
     # Mock service info for an Audio device
     audio_service_info = MagicMock()
+    audio_service_info.name = "My Audio System"
     audio_service_info.device.name = "My Audio System"
     audio_service_info.device.address = "11:22:33:44:55:66"
     audio_service_info.advertisement.local_name = "My Audio System"
