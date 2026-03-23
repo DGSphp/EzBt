@@ -1,5 +1,4 @@
 import logging
-import asyncio
 from typing import Dict, Any
 
 from homeassistant.core import HomeAssistant, callback
